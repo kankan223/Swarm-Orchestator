@@ -1,0 +1,47 @@
+# ELS Project - Unified Requirements
+# Install with: pip install -r requirements.txt
+
+# Core Backend Dependencies
+fastapi
+uvicorn[standard]
+pydantic[email]
+python-multipart
+sqlalchemy[asyncio]
+asyncpg
+aiosqlite
+alembic
+redis
+rq
+python-dotenv
+greenlet
+
+# Database & Storage
+chromadb
+
+# AI/ML Dependencies
+langgraph
+langchain
+langchain-openai
+openai
+
+# Email & Communication
+resend
+
+# Data Processing
+pandas
+
+# Frontend Dependencies (run npm install in frontend/ directory)
+# See frontend/package.json for complete list
+# Key frontend packages:
+# - next@14.0.0
+# - react@18.0.0
+# - typescript@5.0.0
+# - tailwindcss@3.3.0
+# - framer-motion@10.16.0
+# - lucide-react@0.263.0
+
+# Quick Start Commands:
+# 1. pip install -r requirements.txt
+# 2. cd frontend && npm install
+# 3. cd backend && python main-demo.py (for demo)
+# 4. cd frontend && npm run dev

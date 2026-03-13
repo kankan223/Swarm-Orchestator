@@ -1,0 +1,44 @@
+{
+  "name": "event-logistics-swarm",
+  "version": "2.0.0",
+  "description": "Event Logistics Swarm - Multi-agent event orchestration system",
+  "main": "backend/app/main.py",
+  "scripts": {
+    "start": "venv\\Scripts\\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload",
+    "dev": "venv\\Scripts\\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload",
+    "test": "pytest"
+  },
+  "dependencies": {
+    "fastapi": "^0.104.0",
+    "uvicorn": "^0.24.0",
+    "sqlalchemy": "^2.0.0",
+    "pydantic": "^2.0.0",
+    "redis": "^4.5.0",
+    "langgraph": "^0.0.20",
+    "psycopg2-binary": "^2.9.0",
+    "python-multipart": "^0.0.6"
+  },
+  "devDependencies": {
+    "pytest": "^7.0.0",
+    "black": "^23.0.0",
+    "isort": "^5.0.0"
+  },
+  "keywords": [
+    "fastapi",
+    "langgraph",
+    "event-management",
+    "swarm-intelligence",
+    "multi-agent",
+    "logistics"
+  ],
+  "author": "ELS Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/event-logistics-swarm"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/event-logistics-swarm/issues"
+  },
+  "homepage": "http://localhost:3000"
+}

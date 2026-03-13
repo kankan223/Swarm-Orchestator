@@ -1,0 +1,114 @@
+"""LangGraph orchestration state management."""
+from typing import Dict, List, Any, Optional
+from uuid import UUID
+from datetime import datetime
+from dataclasses import dataclass
+
+
+@dataclass
+class EventDetails:
+    id: str
+    name: str
+    description: str
+    start_date: str
+    end_date: str
+    location: str
+
+
+@dataclass
+class Participant:
+    id: str
+    name: str
+    email: str
+    role: str
+    participant_type: str
+    preferences: Dict[str, Any]
+    availability: Dict[str, Any]
+
+
+@dataclass
+class Session:
+    id: str
+    title: str
+    description: str
+    session_type: str
+    track: str
+    duration_minutes: int
+    expected_attendance: int
+    venue_id: Optional[str] = None
+    speaker_id: Optional[str] = None
+
+
+@dataclass
+class Venue:
+    id: str
+    name: str
+    capacity: int
+    location: str
+    equipment: List[str]
+    features: List[str]
+
+
+@dataclass
+class ScheduleEntry:
+    session_id: str
+    session_name: str
+    speaker: Optional[str]
+    venue: str
+    start_time: str
+    end_time: str
+    track: str
+
+
+@dataclass
+class EmailTask:
+    recipient_email: str
+    recipient_name: str
+    recipient_role: str
+    subject: str
+    body: str
+    status: str = "pending"
+    sent_at: Optional[str] = None
+    message_id: Optional[str] = None
+
+
+@dataclass
+class ApprovalItem:
+    id: str
+    agent_id: str
+    action_type: str
+    payload: Dict[str, Any]
+    created_at: str
+    status: str = "pending"
+    reviewed_at: Optional[str] = None
+    decision: Optional[str] = None
+    reason: Optional[str] = None
+
+
+@dataclass
+class AgentLogEntry:
+    id: str
+    agent_name: str
+    action: str
+    level: str
+    message: str
+    created_at: str
+    meta_data: Optional[Dict[str, Any]] = None
+    duration_ms: Optional[int] = None
+
+
+@dataclass
+class RiskFlag:
+    risk_id: str
+    category: str
+    severity: str
+    description: str
+    affected_sessions: List[str]
+    recommended_action: str
+    created_at: str
+
+
+# Main state structure for LangGraph
+class EventSwarmState:
+    """State structure for LangGraph execution."""
+    pass
