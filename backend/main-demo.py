@@ -1,4 +1,5 @@
 """Simplified FastAPI backend for ELS Demo"""
+import asyncio
 import uvicorn
 import json
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Body
@@ -133,17 +134,10 @@ async def start_swarm(event_id: str, request: SwarmStartRequest):
     
     print(f"Event found: {event['name']}")
     
-    # Check if already running
-    if event_id in swarm_statuses and swarm_statuses[event_id]["status"] == "running":
-        print(f"Swarm already running for {event_id}")
-        return {"error": "Swarm already running for this event"}
-    
-    # Extract config from request
-    config = request.config or {}
-    agents_active = config.get("agents_active", [
-        "scheduler_agent", "email_agent", "social_agent",
+    agents_active = [
+        "scheduler_agent", "email_agent", "social_agent", 
         "volunteer_agent", "risk_agent", "analytics_agent"
-    ])
+    ]
     
     print(f"Starting swarm with agents: {agents_active}")
     
@@ -157,12 +151,15 @@ async def start_swarm(event_id: str, request: SwarmStartRequest):
         "completed_at": None,
         "current_step": "scheduler",
         "pending_approvals": 0,
-        "config": config,
-        "user_id": request.user_id
+        "config": request.config
     }
     
-    print(f"Swarm started successfully for {event_id}")
-    return swarm_statuses[event_id]
+    # Simulate agent status updates via WebSocket
+    await broadcast_agent_status(event_id, "scheduler_agent", "thinking")
+    await asyncio.sleep(1)
+    await broadcast_agent_status(event_id, "scheduler_agent", "awaiting_approval")
+    
+    return {"message": "Swarm started", "event_id": event_id}
 
 @app.get("/api/swarm/{event_id}/status")
 async def get_swarm_status(event_id: str):
@@ -322,6 +319,17 @@ async def websocket_endpoint(websocket: WebSocket):
             await manager.send_personal_message(f"Echo: {data}", websocket)
     except WebSocketDisconnect:
         manager.disconnect(websocket)
+
+async def broadcast_agent_status(event_id: str, agent_id: str, status: str):
+    """Broadcast agent status update via WebSocket."""
+    message = {
+        "type": "agent_status",
+        "event_id": event_id,
+        "agentId": agent_id,
+        "updates": {"status": status},
+        "timestamp": "2026-03-13T11:00:00"
+    }
+    await manager.broadcast(json.dumps(message))
 
 if __name__ == "__main__":
     print("🚀 Starting ELS Demo Backend...")

@@ -109,6 +109,34 @@ class RiskFlag:
 
 
 # Main state structure for LangGraph
-class EventSwarmState:
+from typing import TypedDict, List, Dict, Any, Optional
+from datetime import datetime
+
+class EventSwarmState(TypedDict):
     """State structure for LangGraph execution."""
-    pass
+    # Event data
+    event_id: str
+    event: Dict[str, Any]
+    participants: List[Dict[str, Any]]
+    sessions: List[Dict[str, Any]]
+    rooms: List[Dict[str, Any]]
+    
+    # Agent outputs
+    schedule: List[Dict[str, Any]]
+    social_posts: List[Dict[str, Any]]
+    email_queue: List[Dict[str, Any]]
+    volunteer_schedule: List[Dict[str, Any]]
+    analytics: Dict[str, Any]
+    
+    # System state
+    pending_approvals: List[Dict[str, Any]]
+    pending_notifications: List[Dict[str, Any]]
+    conflict_log: List[Dict[str, Any]]
+    risk_flags: List[Dict[str, Any]]
+    agent_logs: List[Dict[str, Any]]
+    agent_status: Dict[str, str]
+    
+    # Orchestration
+    current_agent: str
+    interrupt_reason: Optional[str]
+    last_updated: datetime

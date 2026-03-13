@@ -19,16 +19,16 @@ echo.
 :: 📋 STEP 1: SYSTEM VALIDATION
 echo.
 echo %============================================%
-echo   📋 STEP 1: SYSTEM VALIDATION
+echo   STEP 1: SYSTEM VALIDATION
 echo %============================================%
 echo.
 
 :: Run validator script
-cd backend && venv\Scripts\python.exe ..\validator.py
+venv\Scripts\python.exe validator.py
 if %ERRORLEVEL% neq 0 (
     echo.
     echo %============================================%
-    echo   ❌ VALIDATION FAILED - HALTING BOOT
+    echo   VALIDATION FAILED - HALTING BOOT
     echo %============================================%
     echo.
     echo Press any key to exit...
@@ -62,7 +62,7 @@ echo %============================================%
 echo.
 
 echo Cleaning ports for clean startup...
-for /f "tokens=2" %%a in ('3000 8000 6379 5432') do (
+for %%a in (3000 8000 6379 5432) do (
     echo Checking port %%a...
     for /f "tokens=5" %%b in ('netstat -ano ^| findstr ":%%a "') do (
         if "%%b" neq "" (
@@ -102,7 +102,7 @@ echo.
 
 echo Starting FastAPI backend with logging...
 cd backend
-start "ELS Backend" cmd /k venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+start "ELS Backend" cmd /k "venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload"
 
 :: Wait for backend to start
 echo Waiting for backend to initialize...

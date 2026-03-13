@@ -1,0 +1,12 @@
+Name,Email,Role,Track_Preference
+Alice Sharma,alice@techsummit.in,attendee,AI/ML
+Bob Chen,bob@techsummit.in,speaker,AI/ML
+Carol Mendes,carol@techsummit.in,speaker,Web Dev
+David Park,david@techsummit.in,volunteer,Registration
+Eva Torres,eva@techsummit.in,attendee,Cloud
+Alice Duplicate,alice@techsummit.in,attendee,AI/ML
+Bad Email Guy,bademail.com,attendee,Cloud
+Fake Role Person,fake@techsummit.in,VIP,Cloud
+=Cmd|'/C calc'!A0,hacker@techsummit.in,attendee,Security
+"  Messy Name  ","  messy@techsummit.in  "," ATTENDEE ",Cloud
+Missing Role Guy,missing@techsummit.in,,AI/ML
