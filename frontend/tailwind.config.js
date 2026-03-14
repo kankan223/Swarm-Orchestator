@@ -136,6 +136,16 @@ module.exports = {
         'lg': '16px',
         'xl': '24px',
       },
+      fontSize: {
+        'hero': ['4rem', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+        'h1': ['3rem', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
+        'h2': ['2rem', { lineHeight: '1.3' }],
+        'h3': ['1.5rem', { lineHeight: '1.4' }],
+        'h4': ['1.25rem', { lineHeight: '1.5' }],
+        'label': ['0.875rem', { lineHeight: '1.5', letterSpacing: '0.05em' }],
+        'body': ['1rem', { lineHeight: '1.6' }],
+        'small': ['0.875rem', { lineHeight: '1.5' }],
+      },
       borderRadius: {
         'none': '0',
         'sm': '0.125rem',

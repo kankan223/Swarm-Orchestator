@@ -81,7 +81,7 @@ export default function SystemLogsPanel({ logs, className = '' }: SystemLogsPane
 
   const getStatusColor = (level: LogEntry['level']) => {
     const colorMap = {
-      'info': 'text-text-secondary',
+      'info': 'text-agent-scheduler',
       'success': 'text-status-success',
       'warning': 'text-status-warning',
       'error': 'text-status-error'

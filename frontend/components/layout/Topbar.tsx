@@ -62,14 +62,26 @@ export default function Topbar({
   return (
     <div className="fixed top-0 left-0 right-0 h-14 bg-bg-surface border-b border-border-dim z-50 flex items-center justify-between px-6">
       {/* Left Section */}
-      <div className="flex items-center space-x-6">
+      <div className="flex items-center space-x-8">
+        {/* ELS Logo */}
+        <div className="flex items-center space-x-2">
+          <div className="w-6 h-6 flex items-center justify-center">
+            <Hexagon size={20} className="text-agent-scheduler" />
+          </div>
+          <div className="font-mono text-sm font-medium text-agent-scheduler tracking-wider">
+            ELS
+          </div>
+        </div>
+        
+        <div className="h-8 w-px bg-border-dim" />
+        
         <h1 className="font-display text-lg font-bold text-text-primary">
           {eventName}
         </h1>
         
         {/* Swarm Status Pill */}
         <div className="swarm-status-pill">
-          <div className="swarm-status-dot"></div>
+          <div className={`swarm-status-dot ${getStatusDot()}`}></div>
           <span className="font-mono text-xs uppercase tracking-wider">
             {getStatusText()}
           </span>
@@ -78,6 +90,15 @@ export default function Topbar({
 
       {/* Right Section */}
       <div className="flex items-center space-x-4">
+        {/* Control Buttons */}
+        <button className="px-3 py-1.5 text-xs font-display font-medium text-text-primary border border-border-dim rounded-lg hover:border-agent-scheduler hover:text-agent-scheduler transition-all duration-200">
+          PAUSE
+        </button>
+        
+        <button className="p-2 rounded-lg text-text-muted hover:text-text-primary hover:bg-bg-overlay transition-all duration-200">
+          <Settings size={16} />
+        </button>
+        
         {/* Notifications */}
         <button
           onClick={onNotificationsClick}

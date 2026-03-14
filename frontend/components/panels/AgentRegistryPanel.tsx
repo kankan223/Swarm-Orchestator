@@ -41,28 +41,28 @@ export default function AgentRegistryPanel({
     const statusClass = agent.status === 'error' ? 'border-red-500' : '';
     const selectedClass = selectedAgentId === agent.id ? 'ring-2 ring-agent-scheduler/50' : '';
     
-    // Agent-specific color classes
+    // Agent-specific color classes using CSS variables
     const agentColorClass = {
-      'scheduler_agent': 'active',
-      'email_agent': 'email',
-      'social_agent': 'social',
-      'volunteer_agent': 'volunteer',
-      'risk_agent': 'risk',
-      'analytics_agent': 'analytics'
-    }[agent.id] || '';
+      'scheduler_agent': 'border-agent-scheduler',
+      'email_agent': 'border-agent-email',
+      'social_agent': 'border-agent-social',
+      'volunteer_agent': 'border-agent-volunteer',
+      'risk_agent': 'border-agent-risk',
+      'analytics_agent': 'border-agent-analytics'
+    }[agent.id] || 'border-border-dim';
 
     return `${baseClass} ${statusClass} ${selectedClass} ${agentColorClass}`;
   };
 
   const getStatusDot = (status: Agent['status']) => {
     const dotClass = {
-      'idle': 'status-dot idle',
-      'running': 'status-dot active',
-      'completed': 'status-dot completed',
-      'error': 'status-dot error',
-      'waiting': 'status-dot waiting',
-      'thinking': 'status-dot processing',
-      'awaiting_approval': 'status-dot waiting'
+      'idle': 'status-dot-idle',
+      'running': 'status-dot-active animate-node-heartbeat',
+      'completed': 'status-dot-success',
+      'error': 'status-dot-error animate-conflict-flash',
+      'waiting': 'status-dot-waiting animate-approval-glow',
+      'thinking': 'status-dot-processing animate-neural-pulse',
+      'awaiting_approval': 'status-dot-waiting animate-approval-glow'
     }[status];
 
     return <div className={dotClass} />;

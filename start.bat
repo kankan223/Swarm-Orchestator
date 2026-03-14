@@ -1,8 +1,11 @@
 @echo off
 setlocal enabledelayedexpansion
 
+:: Set proper code page for UTF-8
+chcp 65001 > nul
+
 :: ============================================
-:: 🚀 ELS HACKATHON STARTUP SEQUENCE v2.0
+:: ELS HACKATHON STARTUP SEQUENCE v2.0
 :: ============================================
 :: Elite DevOps & Backend Integration Engineer Edition
 :: ============================================
@@ -11,54 +14,54 @@ title ELS Hackathon Boot Sequence
 color 0A
 
 echo.
-echo %============================================%
+echo ============================================
 echo   Event Logistics Swarm - Hackathon Boot
-echo %============================================%
+echo ============================================
 echo.
 
-:: 📋 STEP 1: SYSTEM VALIDATION
+:: STEP 1: SYSTEM VALIDATION
 echo.
-echo %============================================%
+echo ============================================
 echo   STEP 1: SYSTEM VALIDATION
-echo %============================================%
+echo ============================================
 echo.
 
 :: Run validator script
 venv\Scripts\python.exe validator.py
 if %ERRORLEVEL% neq 0 (
     echo.
-    echo %============================================%
+    echo ============================================
     echo   VALIDATION FAILED - HALTING BOOT
-    echo %============================================%
+    echo ============================================
     echo.
     echo Press any key to exit...
     pause > nul
     exit /b 1
 )
 
-:: 📁 STEP 2: LOGGING INFRASTRUCTURE
+:: STEP 2: LOGGING INFRASTRUCTURE
 echo.
-echo %============================================%
-echo   📁 STEP 2: LOGGING INFRASTRUCTURE
-echo %============================================%
+echo ============================================
+echo   STEP 2: LOGGING INFRASTRUCTURE
+echo ============================================
 echo.
 
 :: Create logs directory
 if not exist logs mkdir logs
-echo ✓ Created logs directory
+echo Created logs directory
 
 :: Clear old logs
 if exist logs\frontend.log del logs\frontend.log
 if exist logs\backend.log del logs\backend.log
 if exist logs\db_status.log del logs\db_status.log
 if exist logs\validation.log del logs\validation.log
-echo ✓ Cleared previous log files
+echo Cleared previous log files
 
-:: 🌐 STEP 3: PORT CLEANUP
+:: STEP 3: PORT CLEANUP
 echo.
-echo %============================================%
-echo   🌐 STEP 3: PORT CLEANUP
-echo %============================================%
+echo ============================================
+echo   STEP 3: PORT CLEANUP
+echo ============================================
 echo.
 
 echo Cleaning ports for clean startup...
@@ -71,33 +74,33 @@ for %%a in (3000 8000 6379 5432) do (
         )
     )
 )
-echo ✓ Port cleanup completed
+echo Port cleanup completed
 
-:: 🗄️ STEP 4: DATABASE HEALTH CHECK
+:: STEP 4: DATABASE HEALTH CHECK
 echo.
-echo %============================================%
-echo   🗄️ STEP 4: DATABASE HEALTH CHECK
-echo %============================================%
-echo.
-
-echo Database health check will be performed by the validator...
-echo ✓ Database configuration validated in STEP 1
-
-:: 🔴 STEP 5: REDIS HEALTH CHECK
-echo.
-echo %============================================%
-echo   🔴 STEP 5: REDIS HEALTH CHECK
-echo %============================================%
+echo ============================================
+echo   STEP 4: DATABASE HEALTH CHECK
+echo ============================================
 echo.
 
-echo Redis health check will be performed by the validator...
-echo ✓ Redis connection validated in STEP 1
+echo Database health check will be performed by validator...
+echo Database configuration validated in STEP 1
 
-:: 🚀 STEP 6: START BACKEND SERVER
+:: STEP 5: REDIS HEALTH CHECK
 echo.
-echo %============================================%
-echo   🚀 STEP 6: START BACKEND SERVER
-echo %============================================%
+echo ============================================
+echo   STEP 5: REDIS HEALTH CHECK
+echo ============================================
+echo.
+
+echo Redis health check will be performed by validator...
+echo Redis connection validated in STEP 1
+
+:: STEP 6: START BACKEND SERVER
+echo.
+echo ============================================
+echo   STEP 6: START BACKEND SERVER
+echo ============================================
 echo.
 
 echo Starting FastAPI backend with logging...
@@ -112,18 +115,18 @@ timeout /t 5 /nobreak > nul
 echo Checking backend health...
 curl -s http://127.0.0.1:8000/health > nul 2>&1
 if %ERRORLEVEL% equ 0 (
-    echo ✓ Backend started successfully
+    echo Backend started successfully
 ) else (
-    echo ⚠ Backend may still be starting...
+    echo Backend may still be starting...
 )
 
 cd ..
 
-:: 🎨 STEP 7: START FRONTEND SERVER
+:: STEP 7: START FRONTEND SERVER
 echo.
-echo %============================================%
-echo   🎨 STEP 7: START FRONTEND SERVER
-echo %============================================%
+echo ============================================
+echo   STEP 7: START FRONTEND SERVER
+echo ============================================
 echo.
 
 echo Starting Next.js frontend with logging...
@@ -132,11 +135,11 @@ start "ELS Frontend" cmd /k npm run dev
 
 cd ..
 
-:: ⏱️ STEP 8: SERVICE MONITORING
+:: STEP 8: SERVICE MONITORING
 echo.
-echo %============================================%
-echo   ⏱️ STEP 8: SERVICE MONITORING
-echo %============================================%
+echo ============================================
+echo   STEP 8: SERVICE MONITORING
+echo ============================================
 echo.
 
 echo Starting service monitors...
@@ -146,69 +149,71 @@ timeout /t 3 /nobreak > nul
 echo Checking service status...
 curl -s http://127.0.0.1:8000/health > nul 2>&1
 if %ERRORLEVEL% equ 0 (
-    echo ✓ Backend: RUNNING
+    echo Backend: RUNNING
 ) else (
-    echo ✗ Backend: ERROR
+    echo Backend: ERROR
 )
 
 curl -s http://localhost:3000 > nul 2>&1
 if %ERRORLEVEL% equ 0 (
-    echo ✓ Frontend: RUNNING
+    echo Frontend: RUNNING
 ) else (
-    echo ✗ Frontend: STARTING
+    echo Frontend: STARTING
 )
 
-:: 📊 STEP 9: FINAL STATUS
+:: STEP 9: FINAL STATUS
 echo.
-echo %============================================%
-echo   📊 STEP 9: FINAL STATUS
-echo %============================================%
+echo ============================================
+echo   STEP 9: FINAL STATUS
+echo ============================================
 echo.
 
-echo %============================================%
-echo   🚀 ELS SERVERS STARTED SUCCESSFULLY!
-echo %============================================%
+echo ============================================
+echo   ELS SERVERS STARTED SUCCESSFULLY!
+echo ============================================
 echo.
 echo Frontend: http://localhost:3000
 echo Backend:  http://127.0.0.1:8000
 echo API Docs:  http://127.0.0.1:8000/docs
 echo Logs:     ./logs/
 echo.
-echo %============================================%
-echo   📝 LOGS ARE BEING WRITTEN TO:
-echo   • Backend:  logs\backend.log
-echo   • Frontend: logs\frontend.log  
-echo   • Database: logs\db_status.log
-echo %============================================%
+echo ============================================
+echo   LOGS ARE BEING WRITTEN TO:
+echo   Backend:  logs\backend.log
+echo   Frontend: logs\frontend.log  
+echo   Database: logs\db_status.log
+echo ============================================
 echo.
+
+:: Improved termination handling
 echo Press any key to continue (servers will keep running)...
 pause > nul
 
-:: 🔄 STEP 10: REAL-TIME LOG MONITOR
+:: STEP 10: REAL-TIME LOG MONITOR
 echo.
-echo %============================================%
-echo   🔄 STEP 10: REAL-TIME LOG MONITOR
-echo %============================================%
+echo ============================================
+echo   STEP 10: REAL-TIME LOG MONITOR
+echo ============================================
 echo.
 echo Monitoring logs in real-time... (Ctrl+C to stop)
 echo.
 
-:: Real-time log monitoring loop
+:: Real-time log monitoring loop with proper termination handling
 :monitor
 cls
 echo.
-echo %============================================%
-echo   🔄 ELS REAL-TIME LOG MONITOR
-echo %============================================%
+echo ============================================
+echo   ELS REAL-TIME LOG MONITOR
+echo ============================================
 echo Current Time: %time%
 echo.
 
 echo Backend Status:
 curl -s http://127.0.0.1:8000/health > nul 2>&1
 if %ERRORLEVEL% equ 0 (
-    echo   ✓ Backend: HEALTHY
+    echo   Backend: HEALTHY
 ) else (
-    echo   ✗ Backend: UNHEALTHY
+    echo   Backend: UNHEALTHY
 )
 
 echo.

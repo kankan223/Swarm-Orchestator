@@ -4,8 +4,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 from app.core.config import settings
-from app.core.redis import check_health as redis_health
-from app.core.chroma import chroma_manager
+from app.services.google_ai import google_ai_service
+from app.services.scheduler import scheduler_service
 from app.db.session import engine
 from app.api import api_router
 from app.api.websocket import router as ws_router

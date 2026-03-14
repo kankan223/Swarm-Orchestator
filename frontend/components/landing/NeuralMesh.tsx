@@ -42,14 +42,14 @@ export default function NeuralMesh() {
     canvas.width = width;
     canvas.height = height;
 
-    // Agent colors from SWARM-V4-NEURAL design
-    const agentColors = [
-      '#00E5FF', // Cyan - Scheduler
-      '#A855F7', // Violet - Email  
-      '#3B82F6', // Blue - Social
-      '#10B981', // Emerald - Volunteer
-      '#F59E0B', // Amber - Risk
-      '#F472B6'  // Pink - Analytics
+    // Neural cartography color scheme - cyan/blue spectrum only
+    const neuralColors = [
+      '#00E5FF', // Primary cyan - scheduler
+      '#3B82F6', // Blue - social
+      '#7DD3FC', // Light blue accent
+      '#0EA5E9', // Sky blue
+      '#06B6D4', // Medium cyan
+      '#0284C7'  // Deep blue
     ];
 
     // Initialize nodes with proper distribution
@@ -63,7 +63,7 @@ export default function NeuralMesh() {
         y: Math.random() * height,
         vx: (Math.random() - 0.5) * 0.3,
         vy: (Math.random() - 0.5) * 0.3,
-        color: agentColors[i % agentColors.length],
+        color: neuralColors[i % neuralColors.length],
         size: 20 + Math.random() * 10,
         type: 'agent',
         pulsePhase: Math.random() * Math.PI * 2,
@@ -78,7 +78,7 @@ export default function NeuralMesh() {
         y: Math.random() * height,
         vx: (Math.random() - 0.5) * 0.5,
         vy: (Math.random() - 0.5) * 0.5,
-        color: agentColors[Math.floor(Math.random() * agentColors.length)],
+        color: neuralColors[Math.floor(Math.random() * neuralColors.length)],
         size: 8 + Math.random() * 8,
         type: 'task',
         pulsePhase: Math.random() * Math.PI * 2,
@@ -114,7 +114,16 @@ export default function NeuralMesh() {
     const pulseInterval = 2000; // 2 seconds for full pulse cycle
     let lastPulseTime = 0;
 
-    // Animation loop
+    // Text rendering properties - simplified for perfect centering
+  const textLines = ['THE SWARM', 'INTELLIGENCE', 'NETWORK.'];
+  const fontSize = Math.min(width / 12, 120); // Single consistent variable
+  const lineHeight = fontSize * 1.2;
+  
+  // Simple centering calculation
+  const totalTextHeight = textLines.length * lineHeight;
+  const textY = (height - totalTextHeight) / 2 + lineHeight / 2;
+
+  // Animation loop
     const animate = () => {
       time += 16; // ~60fps
       const currentTime = Date.now();
@@ -294,6 +303,32 @@ export default function NeuralMesh() {
           }
         });
       }
+
+      // Draw centered text with subtle neural network harmony
+      ctx.save();
+      
+      // Use consistent font size
+      ctx.font = `bold ${fontSize}px 'Syne', sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      
+      // Delicate halo effect with reduced spread and opacity
+      ctx.shadowColor = 'rgba(0, 183, 195, 0.5)';
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 0;
+      
+      // Sharp, neutral white text with clean appearance
+      const textOpacity = 0.98 + Math.sin(time * 0.001) * 0.01;
+      ctx.fillStyle = `rgba(240, 244, 248, ${textOpacity})`;
+      
+      // Draw each line with spacing
+      textLines.forEach((line, index) => {
+        const y = textY + (index * lineHeight);
+        ctx.fillText(line, width / 2, y);
+      });
+      
+      ctx.restore();
 
       animationRef.current = requestAnimationFrame(animate);
     };

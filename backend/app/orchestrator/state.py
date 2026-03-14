@@ -140,3 +140,40 @@ class EventSwarmState(TypedDict):
     current_agent: str
     interrupt_reason: Optional[str]
     last_updated: datetime
+
+
+def build_initial_state(event_id: str, config: Dict[str, Any] = None) -> EventSwarmState:
+    """Build initial state for swarm execution."""
+    from datetime import datetime
+    
+    if config is None:
+        config = {}
+    
+    return EventSwarmState(
+        # Event data
+        event_id=event_id,
+        event=config.get("event", {}),
+        participants=[],
+        sessions=[],
+        rooms=[],
+        
+        # Agent outputs
+        schedule=[],
+        social_posts=[],
+        email_queue=[],
+        volunteer_schedule=[],
+        analytics={},
+        
+        # System state
+        pending_approvals=[],
+        pending_notifications=[],
+        conflict_log=[],
+        risk_flags=[],
+        agent_logs=[],
+        agent_status={},
+        
+        # Orchestration
+        current_agent="scheduler",
+        interrupt_reason=None,
+        last_updated=datetime.now()
+    )

@@ -3,8 +3,11 @@ import os
 from typing import List, Optional
 from dotenv import load_dotenv
 
-# Load .env file
-load_dotenv()
+# Load .env file from parent directory
+import os
+from pathlib import Path
+parent_dir = Path(__file__).parent.parent.parent
+load_dotenv(parent_dir / ".env")
 
 class Settings:
     """Application settings loaded from environment variables."""
@@ -15,7 +18,7 @@ class Settings:
     CHROMA_URL: str = os.getenv("CHROMA_URL", "http://localhost:8001")
     
     # API Keys
-    OPENAI_API_KEY: Optional[str] = os.getenv("OPENAI_API_KEY")
+    GOOGLE_API_KEY: Optional[str] = os.getenv("GOOGLE_API_KEY")
     RESEND_API_KEY: Optional[str] = os.getenv("RESEND_API_KEY")
     
     # Security
@@ -32,7 +35,7 @@ class Settings:
         missing = []
         
         required = [
-            ("OPENAI_API_KEY", cls.OPENAI_API_KEY),
+            ("GOOGLE_API_KEY", cls.GOOGLE_API_KEY),
             ("RESEND_API_KEY", cls.RESEND_API_KEY),
             ("JWT_SECRET", cls.JWT_SECRET),
         ]

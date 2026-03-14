@@ -222,12 +222,12 @@ async def clear_existing_data(session: AsyncSession):
     await session.execute(select(Event).where(Event.id == EVENT_ID))
     
     await session.commit()
-    print("✅ Existing data cleared")
+    print(" Existing data cleared")
 
 
 async def create_event(session: AsyncSession) -> Event:
     """Create the main event"""
-    print(f"📅 Creating event: {EVENT_NAME}")
+    print(f" Creating event: {EVENT_NAME}")
     
     event = Event(
         id=EVENT_ID,
@@ -243,13 +243,13 @@ async def create_event(session: AsyncSession) -> Event:
     await session.commit()
     await session.refresh(event)
     
-    print(f"✅ Event created: {event.name}")
+    print(f" Event created: {event.name}")
     return event
 
 
 async def create_rooms(session: AsyncSession, event: Event) -> list[Room]:
     """Create venue rooms"""
-    print("🏢 Creating rooms...")
+    print(" Creating rooms...")
     
     rooms = []
     for room_data in ROOMS:
@@ -265,7 +265,7 @@ async def create_rooms(session: AsyncSession, event: Event) -> list[Room]:
         rooms.append(room)
     
     await session.commit()
-    print(f"✅ Created {len(rooms)} rooms")
+    print(f" Created {len(rooms)} rooms")
     return rooms
 
 
@@ -287,14 +287,14 @@ async def create_participants(session: AsyncSession, event: Event) -> list[Parti
         participants.append(participant)
     
     await session.commit()
-    print(f"✅ Created {len(participants)} participants")
+    print(f" Created {len(participants)} participants")
     
     # Print role distribution
     role_counts = {}
     for p in participants:
         role_counts[p.role] = role_counts.get(p.role, 0) + 1
     
-    print("📊 Role distribution:")
+    print(" Role distribution:")
     for role, count in role_counts.items():
         print(f"   {role}: {count}")
     
@@ -303,7 +303,7 @@ async def create_participants(session: AsyncSession, event: Event) -> list[Parti
 
 async def create_sessions_with_conflicts(session: AsyncSession, event: Event, rooms: list[Room]) -> list[Session]:
     """Create sessions with intentional conflicts"""
-    print("🎯 Creating sessions with conflicts...")
+    print(" Creating sessions with conflicts...")
     
     # Map rooms to sessions
     room_map = {
@@ -370,7 +370,7 @@ async def create_sessions_with_conflicts(session: AsyncSession, event: Event, ro
         sessions.append(session)
     
     await session.commit()
-    print(f"✅ Created {len(sessions)} sessions")
+    print(f" Created {len(sessions)} sessions")
     
     # Highlight the conflicts
     print("⚠️  INTENTIONAL CONFLICTS CREATED:")
@@ -382,7 +382,7 @@ async def create_sessions_with_conflicts(session: AsyncSession, event: Event, ro
 
 async def create_conflict_logs(session: AsyncSession, event: Event):
     """Create explicit conflict logs for demo purposes"""
-    print("📝 Creating conflict logs...")
+    print(" Creating conflict logs...")
     
     conflicts = [
         {
@@ -412,12 +412,12 @@ async def create_conflict_logs(session: AsyncSession, event: Event):
         session.add(conflict)
     
     await session.commit()
-    print(f"✅ Created {len(conflicts)} conflict logs")
+    print(f" Created {len(conflicts)} conflict logs")
 
 
 async def main():
     """Main seeder function"""
-    print("🚀 Starting TechSummit 2026 demo data seeding...")
+    print(" Starting TechSummit 2026 demo data seeding...")
     print("=" * 60)
     
     async with get_async_session() as session:
@@ -441,18 +441,18 @@ async def main():
             await create_conflict_logs(session, event)
             
             print("=" * 60)
-            print("🎉 TechSummit 2026 demo data created successfully!")
-            print(f"📊 Summary:")
+            print(" TechSummit 2026 demo data created successfully!")
+            print(f" Summary:")
             print(f"   • Event: {event.name}")
             print(f"   • Participants: {len(participants)}")
             print(f"   • Sessions: {len(sessions)}")
             print(f"   • Rooms: {len(rooms)}")
             print(f"   • Conflicts: 2 (intentional for demo)")
             print("=" * 60)
-            print("🔥 Ready for swarm agent demo!")
+            print(" Ready for swarm agent demo!")
             
         except Exception as e:
-            print(f"❌ Error seeding data: {e}")
+            print(f" Error seeding data: {e}")
             await session.rollback()
             raise
 

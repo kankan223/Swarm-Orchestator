@@ -76,123 +76,55 @@ export default function LandingPage() {
 
   return (
     <main className="min-h-screen bg-bg-base">
-      {/* Hero Section - Living Neural Mesh */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* WebGL Neural Mesh Background */}
-        <NeuralMesh />
-        
-        {/* Hero Content */}
-        <div className="relative z-10">
-          <div className="text-center px-4 max-w-6xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="font-mono text-sm mb-4 tracking-widest text-agent-scheduler"
-            >
-              ◈ MULTI-AGENT AI ORCHESTRATION PLATFORM
-            </motion.div>
-            
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="font-display text-hero text-text-primary mb-6"
-            >
-              THE SWARM
-              <br />
-              INTELLIGENCE
-              <br />
-              NETWORK.
-            </motion.h1>
-            
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="font-body text-lg max-w-2xl mx-auto mb-8 text-text-secondary"
-            >
-              Automate the entire operational lifecycle of large-scale technical events.
-              Eight specialized AI agents, one unified command center.
-            </motion.p>
-            
-            <div className="flex gap-4 justify-center">
-              <motion.a
-                href="/dashboard"
-                className="btn-primary"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Initialize Swarm
-              </motion.a>
-              <motion.a
-                href="/docs"
-                className="font-display text-sm font-semibold tracking-wider uppercase px-8 py-4 border border-border-dim text-text-primary rounded-lg hover:border-agent-scheduler transition-all"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Developer API
-              </motion.a>
-            </div>
-          </div>
+      {/* Hero Section - Neural Mesh with Integrated Text */}
+      <section className="relative min-h-screen overflow-hidden">
+        {/* Neural Mesh Background with Text Animation */}
+        <div className="absolute inset-0 z-1">
+          <NeuralMesh />
         </div>
-        
-        {/* Floating Dashboard Preview */}
-        <motion.div
-          initial={{ opacity: 0, x: 100 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="absolute right-8 top-1/2 transform -translate-y-1/2 glass-panel rounded-xl p-6 max-w-sm"
-        >
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-mono text-agent-scheduler">
-              LIVE
-            </span>
-            <div className="w-2 h-2 rounded-full animate-pulse-slow bg-agent-scheduler"></div>
-          </div>
-          
-          {/* Mini Dashboard Preview */}
-          <div className="space-y-2">
-            <div className="flex justify-between text-xs">
-              <span className="text-text-secondary">Scheduler</span>
-              <span className="text-status-success">●</span>
-            </div>
-            <div className="flex justify-between text-xs">
-              <span className="text-text-secondary">Email</span>
-              <span className="text-status-warning">●</span>
-            </div>
-            <div className="flex justify-between text-xs">
-              <span className="text-text-secondary">Social</span>
-              <span className="text-agent-social">●</span>
-            </div>
-          </div>
-          
-          <div className="h-px rounded-full mb-2 bg-bg-elevated">
-            <div className="h-full rounded-full" style={{ width: '60%', backgroundColor: 'var(--agent-scheduler)' }} />
-          </div>
-        </motion.div>
       </section>
 
-      {/* Stats Bar */}
+      {/* Mission Control Status Bar */}
       <section className="py-20 px-6 bg-bg-surface">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="text-center">
-              <StatsCounter end={8} duration={2000} suffix="+" />
-              <p className="text-text-secondary mt-2">AI Agents</p>
+        <div className="mission-control-status-bar">
+          {/* Statistics */}
+          <div className="stats-container">
+            <div className="stat-item">
+              <div className="stat-value">8+</div>
+              <div className="stat-label">AI Agents</div>
             </div>
-            <div className="text-center">
-              <StatsCounter end={2} duration={1500} suffix="s" />
-              <p className="text-text-secondary mt-2">Response Time</p>
+            <div className="stat-item">
+              <div className="stat-value">2s</div>
+              <div className="stat-label">Response Time</div>
             </div>
-            <div className="text-center">
-              <StatsCounter end={100} duration={2500} suffix="%" />
-              <p className="text-text-secondary mt-2">Automated</p>
+            <div className="stat-item">
+              <div className="stat-value">100%</div>
+              <div className="stat-label">Automated</div>
             </div>
-            <div className="text-center">
-              <StatsCounter end={24} duration={3000} suffix="/7" />
-              <p className="text-text-secondary mt-2">Availability</p>
+            <div className="stat-item">
+              <div className="stat-value">24/7</div>
+              <div className="stat-label">Availability</div>
             </div>
+          </div>
+          
+          {/* Controls */}
+          <div className="controls-container">
+            <motion.a
+              href="/dashboard"
+              className="mission-control-btn primary"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              MISSION CONTROL
+            </motion.a>
+            <motion.a
+              href="/docs"
+              className="mission-control-btn secondary"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              DEVELOPER API
+            </motion.a>
           </div>
         </div>
       </section>
@@ -210,8 +142,8 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Agent Orchestration - 2x2 */}
             <motion.div 
-              className="col-span-1 md:col-span-2 lg:col-span-2 row-span-2 glass-panel rounded-2xl p-8 overflow-hidden relative cursor-pointer transition-all duration-300 hover:transform hover:-translate-y-2"
-              whileHover={{ scale: 1.02 }}
+              className="col-span-1 md:col-span-2 lg:col-span-2 row-span-2 feature-card rounded-2xl p-8 overflow-hidden relative cursor-pointer transition-all duration-300"
+              whileHover={{ scale: 1.02, y: -6 }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
@@ -237,8 +169,8 @@ export default function LandingPage() {
 
             {/* Dynamic Scheduling - 1x2 */}
             <motion.div 
-              className="col-span-1 row-span-2 glass-panel rounded-2xl p-6 overflow-hidden relative cursor-pointer transition-all duration-300 hover:transform hover:-translate-y-2"
-              whileHover={{ scale: 1.02 }}
+              className="col-span-1 row-span-2 feature-card rounded-2xl p-6 overflow-hidden relative cursor-pointer transition-all duration-300"
+              whileHover={{ scale: 1.02, y: -6 }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -260,8 +192,8 @@ export default function LandingPage() {
 
             {/* Email Automation - 1x1 */}
             <motion.div 
-              className="glass-panel rounded-2xl p-6 overflow-hidden relative cursor-pointer transition-all duration-300 hover:transform hover:-translate-y-2"
-              whileHover={{ scale: 1.02 }}
+              className="feature-card rounded-2xl p-6 overflow-hidden relative cursor-pointer transition-all duration-300"
+              whileHover={{ scale: 1.02, y: -6 }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
@@ -282,8 +214,8 @@ export default function LandingPage() {
 
             {/* Social Media AI - 2x1 */}
             <motion.div 
-              className="col-span-1 md:col-span-2 glass-panel rounded-2xl p-6 overflow-hidden relative cursor-pointer transition-all duration-300 hover:transform hover:-translate-y-2"
-              whileHover={{ scale: 1.02 }}
+              className="col-span-1 md:col-span-2 feature-card rounded-2xl p-6 overflow-hidden relative cursor-pointer transition-all duration-300"
+              whileHover={{ scale: 1.02, y: -6 }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
@@ -305,8 +237,8 @@ export default function LandingPage() {
 
             {/* Risk Detection - 1x1 */}
             <motion.div 
-              className="glass-panel rounded-2xl p-6 overflow-hidden relative cursor-pointer transition-all duration-300 hover:transform hover:-translate-y-2"
-              whileHover={{ scale: 1.02 }}
+              className="feature-card rounded-2xl p-6 overflow-hidden relative cursor-pointer transition-all duration-300"
+              whileHover={{ scale: 1.02, y: -6 }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
@@ -328,8 +260,8 @@ export default function LandingPage() {
 
             {/* Human Override - 1x1 */}
             <motion.div 
-              className="glass-panel rounded-2xl p-6 overflow-hidden relative cursor-pointer transition-all duration-300 hover:transform hover:-translate-y-2"
-              whileHover={{ scale: 1.02 }}
+              className="feature-card rounded-2xl p-6 overflow-hidden relative cursor-pointer transition-all duration-300"
+              whileHover={{ scale: 1.02, y: -6 }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
@@ -352,33 +284,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 px-6 bg-bg-surface">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-h1 text-text-primary mb-4">Ready to Command Your Swarm?</h2>
-          <p className="text-body text-text-secondary mb-8 max-w-2xl mx-auto">
-            Join the revolution in event management. Deploy your neural cartography system today.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <motion.a
-              href="/dashboard"
-              className="btn-primary"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Launch Swarm Control
-            </motion.a>
-            <motion.a
-              href="/docs"
-              className="font-display text-sm font-semibold tracking-wider uppercase px-8 py-4 border border-border-dim text-text-primary rounded-lg hover:border-agent-scheduler transition-all"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              View Documentation
-            </motion.a>
-          </div>
-        </div>
-      </section>
-    </main>
+          </main>
   );
 }

@@ -116,31 +116,36 @@ export default function MetricCard({
       bg: 'bg-agent-scheduler/10',
       text: 'text-agent-scheduler',
       border: 'border-agent-scheduler/30',
-      glow: 'glow-cyan'
+      glow: 'glow-cyan',
+      icon: 'text-agent-scheduler'
     },
     secondary: {
       bg: 'bg-agent-email/10',
       text: 'text-agent-email',
       border: 'border-agent-email/30',
-      glow: 'glow-violet'
+      glow: 'glow-violet',
+      icon: 'text-agent-email'
     },
     success: {
       bg: 'bg-status-success/10',
       text: 'text-status-success',
       border: 'border-status-success/30',
-      glow: 'glow-success'
+      glow: 'glow-green',
+      icon: 'text-status-success'
     },
     warning: {
       bg: 'bg-status-warning/10',
       text: 'text-status-warning',
       border: 'border-status-warning/30',
-      glow: 'glow-warning'
+      glow: 'glow-warning',
+      icon: 'text-status-warning'
     },
     error: {
       bg: 'bg-status-error/10',
       text: 'text-status-error',
       border: 'border-status-error/30',
-      glow: 'glow-error'
+      glow: 'glow-error',
+      icon: 'text-status-error'
     }
   };
 
@@ -173,11 +178,11 @@ export default function MetricCard({
   return (
     <motion.div
       ref={cardRef}
-      className={`glass-panel rounded-xl cursor-pointer transition-all duration-300 ${config.padding} ${className}`}
+      className={`glass-panel rounded-xl cursor-pointer transition-all duration-300 ${config.padding} ${className || ''}`}
       whileHover={{ 
         transform: 'translateY(-4px)', 
         boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)',
-        borderColor: `rgba(${colors.border.replace('border-', '').replace(')', '').replace(' ', ')}, 0.3)`
+        borderColor: `rgba(${colors.border.replace('border-', '').replace(/[()]/g, '').replace(' ', ', ')}, 0.3)`
       }}
       whileTap={{ scale: 0.98 }}
     >
@@ -187,7 +192,7 @@ export default function MetricCard({
         <div className="flex-1">
           {/* Icon */}
           {icon && (
-            <div className={`flex items-center justify-center ${colors.icon} rounded-lg mb-3`}>
+            <div className={`flex items-center justify-center ${color && colorConfig[color]?.icon} rounded-lg mb-3`}>
               {icon}
             </div>
           )}

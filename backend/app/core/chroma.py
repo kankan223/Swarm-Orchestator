@@ -20,8 +20,10 @@ class ChromaManager:
                 port=8001,
                 settings=Settings(allow_reset=True),
             )
+            print("ChromaDB connection established successfully")
         except Exception as e:
             print(f"ChromaDB connection failed: {e}")
+            print("ChromaDB functionality will be disabled")
             self.client = None
 
     def get_collection(self, event_id: str):

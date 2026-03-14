@@ -250,7 +250,7 @@ export default function DashboardLayout({
       <div className="pt-14 pb-20 px-6">
         <div className="flex gap-6 h-[calc(100vh-8rem)]">
           {/* Left Panel - Agent Registry (240px) */}
-          <div className="w-60 flex-shrink-0">
+          <div className="w-60 flex-shrink-0 lg:w-60">
             <AgentRegistryPanel
               agents={agents}
               selectedAgentId={selectedAgentId}
@@ -258,8 +258,8 @@ export default function DashboardLayout({
             />
           </div>
 
-          {/* Center Panel - Swarm Graph */}
-          <div className="flex-1 glass-panel rounded-xl">
+          {/* Center Panel - Swarm Graph (fluid) */}
+          <div className="flex-1 min-w-0 glass-panel rounded-xl">
             <div className="h-full p-4">
               <SwarmGraph 
                 agents={agents}
@@ -270,7 +270,7 @@ export default function DashboardLayout({
           </div>
 
           {/* Right Panel - System Logs (320px) */}
-          <div className="w-80 flex-shrink-0">
+          <div className="w-80 flex-shrink-0 lg:w-80">
             <SystemLogsPanel logs={logs} />
           </div>
         </div>
